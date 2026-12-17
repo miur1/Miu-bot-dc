@@ -41,8 +41,9 @@ def statistik(kode, level=1):
 
 def teks(kode, level=1, exp=None):
     p = statistik(kode, level)
-    hasil = (f"{RARITY[p['rarity']]['emoji']} **{p['nama']}** {ROLE_EMOJI[p['role']]} {p['role']} · {p['rarity']}\n"
-             f"HP {p['hp']} · ATK {p['atk']} · DEF {p['defense']} · SPD {p['spd']}")
+    hasil = (f"{RARITY[p['rarity']]['emoji']} {p['emoji']} **{p['nama']}** {ROLE_EMOJI[p['role']]} {p['role']} · {p['rarity']}\n"
+             f"HP {p['hp']} · ATK {p['atk']} · DEF {p['defense']} · SPD {p['spd']}\n"
+             f"{p['emoji']} *{p['jurus']}*: {p['efek']}")
     if exp is not None:
         butuh = "MAKS" if level >= LEVEL_MAKS else f"{exp}/{exp_butuh(level)}"
         hasil += f"\nLv. {level} · EXP {butuh}"

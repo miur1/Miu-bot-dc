@@ -1,14 +1,14 @@
 [
-  {"kode": "bima", "nama": "Bima Perisai", "role": "Tank", "rarity": "Common", "hp": 600, "atk": 45, "defense": 55, "spd": 8},
-  {"kode": "raka", "nama": "Raka Pedang", "role": "Fighter", "rarity": "Common", "hp": 420, "atk": 80, "defense": 32, "spd": 12},
-  {"kode": "sari", "nama": "Sari Api Kecil", "role": "Mage", "rarity": "Common", "hp": 280, "atk": 120, "defense": 15, "spd": 11},
-  {"kode": "gajah", "nama": "Ki Gajah Besi", "role": "Tank", "rarity": "Rare", "hp": 640, "atk": 45, "defense": 58, "spd": 7},
-  {"kode": "jaka", "nama": "Jaka Tombak", "role": "Fighter", "rarity": "Rare", "hp": 440, "atk": 82, "defense": 33, "spd": 13},
-  {"kode": "nila", "nama": "Nila Embun", "role": "Mage", "rarity": "Rare", "hp": 290, "atk": 125, "defense": 16, "spd": 12},
-  {"kode": "benteng", "nama": "Sang Benteng", "role": "Tank", "rarity": "Epic", "hp": 660, "atk": 48, "defense": 60, "spd": 8},
-  {"kode": "wira", "nama": "Wira Dua Bilah", "role": "Fighter", "rarity": "Epic", "hp": 450, "atk": 86, "defense": 34, "spd": 15},
-  {"kode": "kirana", "nama": "Kirana Petir", "role": "Mage", "rarity": "Epic", "hp": 300, "atk": 132, "defense": 17, "spd": 14},
-  {"kode": "titan", "nama": "Titan Semeru", "role": "Tank", "rarity": "Legendary", "hp": 700, "atk": 52, "defense": 62, "spd": 9},
-  {"kode": "garuda", "nama": "Panglima Garuda", "role": "Fighter", "rarity": "Legendary", "hp": 470, "atk": 90, "defense": 36, "spd": 16},
-  {"kode": "ratu", "nama": "Ratu Samudra", "role": "Mage", "rarity": "Legendary", "hp": 310, "atk": 140, "defense": 18, "spd": 15}
+  {"kode": "bima", "nama": "Bima Perisai", "role": "Tank", "rarity": "Common", "hp": 600, "atk": 45, "defense": 55, "spd": 8, "emoji": "🛡️", "jurus": "Tameng Baja", "efek": "serang, lalu 2 pukulan berikutnya ke dirinya berkurang setengah"},
+  {"kode": "raka", "nama": "Raka Pedang", "role": "Fighter", "rarity": "Common", "hp": 420, "atk": 80, "defense": 32, "spd": 12, "emoji": "🗡️", "jurus": "Tebasan Pedang", "efek": "tebasan kuat ke 1 musuh"},
+  {"kode": "sari", "nama": "Sari Api Kecil", "role": "Mage", "rarity": "Common", "hp": 280, "atk": 120, "defense": 15, "spd": 11, "emoji": "🔥", "jurus": "Percikan Api", "efek": "serang dan bakar musuh 2 giliran"},
+  {"kode": "gajah", "nama": "Ki Gajah Besi", "role": "Tank", "rarity": "Rare", "hp": 640, "atk": 45, "defense": 58, "spd": 7, "emoji": "🐘", "jurus": "Injakan Gajah", "efek": "menghantam semua musuh"},
+  {"kode": "jaka", "nama": "Jaka Tombak", "role": "Fighter", "rarity": "Rare", "hp": 440, "atk": 82, "defense": 33, "spd": 13, "emoji": "🔱", "jurus": "Tusukan Tombak", "efek": "tusukan yang menembus DEF"},
+  {"kode": "nila", "nama": "Nila Embun", "role": "Mage", "rarity": "Rare", "hp": 290, "atk": 125, "defense": 16, "spd": 12, "emoji": "💧", "jurus": "Embun Penyembuh", "efek": "serang dan sembuhkan teman paling terluka"},
+  {"kode": "benteng", "nama": "Sang Benteng", "role": "Tank", "rarity": "Epic", "hp": 660, "atk": 48, "defense": 60, "spd": 8, "emoji": "🏰", "jurus": "Benteng Kokoh", "efek": "serang, seluruh tim menahan setengah 1 pukulan"},
+  {"kode": "wira", "nama": "Wira Dua Bilah", "role": "Fighter", "rarity": "Epic", "hp": 450, "atk": 86, "defense": 34, "spd": 15, "emoji": "⚔️", "jurus": "Dua Bilah", "efek": "menyerang 2 kali"},
+  {"kode": "kirana", "nama": "Kirana Petir", "role": "Mage", "rarity": "Epic", "hp": 300, "atk": 132, "defense": 17, "spd": 14, "emoji": "⚡", "jurus": "Sambaran Petir", "efek": "petir keras, lalu menyambar 1 musuh lain"},
+  {"kode": "titan", "nama": "Titan Semeru", "role": "Tank", "rarity": "Legendary", "hp": 700, "atk": 52, "defense": 62, "spd": 9, "emoji": "🌋", "jurus": "Letusan Semeru", "efek": "lava ke semua musuh dan membakar"},
+  {"kode": "garuda", "nama": "Panglima Garuda", "role": "Fighter", "rarity": "Legendary", "hp": 470, "atk": 90, "defense": 36, "spd": 16, "emoji": "🦅", "jurus": "Cakar Garuda", "efek": "menyambar musuh paling lemah, melewati Tank"},
+  {"kode": "ratu", "nama": "Ratu Samudra", "role": "Mage", "rarity": "Legendary", "hp": 310, "atk": 140, "defense": 18, "spd": 15, "emoji": "🌊", "jurus": "Ombak Samudra", "efek": "ombak ke semua musuh"}
 ]
