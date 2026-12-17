@@ -124,8 +124,7 @@ def embed_help_battle():
         value=(
             "Semua prajurit yang hidup menyerang tiap ronde, SPD tertinggi duluan\n"
             "🛡️ Tank = diincar duluan\n"
-            "⚔️ Fighter = petarung serangan biasa\n"
-            "🔮 Mage = serangan ke-3, 6, 9 dst. jadi SKILL (ATK x1.6)\n"
+                        "✨ Tiap prajurit punya jurus sendiri di giliran ke-3, 6, 9 dst. (lihat `Miu shop` / `Miu prajurit`)\n"
             "Lewat 30 ronde: sisa HP (%) terbesar menang"
         ),
         inline=False
