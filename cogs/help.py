@@ -60,7 +60,8 @@ def embed_help():
             "`Miu shop` / `Miu buy <slot>` = beli prajurit harian\n"
             "`Miu prajurit` / `Miu team` = lihat koleksi & tim aktif\n"
             "`Miu equip <id>` / `Miu unequip <id>` = atur anggota tim (maks 3)\n"
-            "`Miu battle [@user]` = lawan NPC (streak) atau tantang teman PvP"
+            "`Miu battle [@user]` = lawan NPC (streak) atau tantang teman PvP\n"
+            "`Miu help battle` = panduan battle lengkap"
         ),
         inline=False
     )
@@ -86,6 +87,57 @@ def embed_help():
             "`Miu prefix <baru>` = ganti prefix\n"
             "`Miu hapus <jumlah>` = hapus pesan\n"
             "`Miu disable` / `Miu enable` = matikan / nyalakan fitur di channel ini (pakai tombol, atau `Miu disable gacha`, `Miu disable all`)"
+        ),
+        inline=False
+    )
+    return e
+
+
+def embed_help_battle():
+    e = discord.Embed(
+        title="⚔️ Panduan Battle Miu",
+        description="Beli prajurit, pasang ke tim, lalu bertarung!",
+        color=WARNA
+    )
+    e.add_field(
+        name="🚀 Cara Mulai",
+        value=(
+            "1. `Miu shop` = lihat 5 prajurit (reset jam 00:00 WIB)\n"
+            "2. `Miu buy <slot>` = beli\n"
+            "3. `Miu prajurit` = lihat ID prajurit\n"
+            "4. `Miu equip <id>` = masukkan ke tim (maks 3)\n"
+            "5. `Miu battle` = lawan NPC, `Miu battle @teman` = PvP"
+        ),
+        inline=False
+    )
+    e.add_field(
+        name="🎖️ Harga & Tim",
+        value=(
+            "⚪ Common 500G • 🔵 Rare 1.500G\n"
+            "🟣 Epic 7.500G • 🟡 Legendary 50.000G\n"
+            "`Miu team` = cek tim • `Miu unequip <id>` = keluarkan"
+        ),
+        inline=False
+    )
+    e.add_field(
+        name="🧠 Cara Bertarung (otomatis)",
+        value=(
+            "Semua prajurit yang hidup menyerang tiap ronde, SPD tertinggi duluan\n"
+            "🛡️ Tank = diincar duluan\n"
+            "⚔️ Fighter = petarung serangan biasa\n"
+            "🔮 Mage = serangan ke-3, 6, 9 dst. jadi SKILL (ATK x1.6)\n"
+            "Lewat 30 ronde: sisa HP (%) terbesar menang"
+        ),
+        inline=False
+    )
+    e.add_field(
+        name="🎁 Hadiah",
+        value=(
+            "PvP menang: 100G (5x per hari)\n"
+            "NPC menang: 50G + 10G per streak (20x per hari)\n"
+            "EXP: menang 50, seri 30, kalah 20 (menang NPC: +5 per streak)\n"
+            "Level maks 50, tiap level HP/ATK/DEF +5%\n"
+            "Jeda antar battle 15 detik"
         ),
         inline=False
     )
@@ -119,6 +171,8 @@ class HelpCog(commands.Cog):
         # "Miu help own" hanya untuk owner bot. Selain owner, dianggap topik biasa (tidak ketahuan ada).
         if topik and topik.strip().lower() == "own" and await self.bot.is_owner(ctx.author):
             return await ctx.send(embed=embed_owner())
+        if topik and topik.strip().lower() in ("battle", "pvp", "prajurit"):
+            return await ctx.send(embed=embed_help_battle())
         await ctx.send(embed=embed_help())
 
     @commands.command(aliases=["cmd"])
