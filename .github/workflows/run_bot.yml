@@ -1,0 +1,27 @@
+name: Run Miu Bot
+
+on:
+  workflow_dispatch: # Supaya bisa dijalankan manual kapan saja lewat tombol
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350 # Maksimal sekitar 5 jam 50 menit per sesi
+
+    steps:
+      - name: Ambil kode repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install library
+        run: pip install -r requirements.txt
+
+      - name: Jalankan Bot
+        env:
+          DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
+        run: python main.py
+        
