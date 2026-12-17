@@ -1,4 +1,5 @@
-name: Run Miu Bot (Auto-Detect Folders)
+Buatkan in
+name: Run Miu Bot
 
 on:
   workflow_dispatch: # Supaya bisa dijalankan manual kapan saja lewat tombol
@@ -17,79 +18,13 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install library utama
-        run: |
-          if [ -f requirements.txt ]; then
-            pip install -r requirements.txt
-          fi
+      - name: Install library
+        run: pip install -r requirements.txt
 
-      - name: Deteksi & Jalankan Semua Folder
+      - name: Jalankan Bot
         env:
           DISCORD_TOKEN: ${{ secrets.DISCORD_TOKEN }}
-        run: |
-          # Menyiapkan file penampung laporan
-          touch sukses.txt gagal.txt dilewati.txt
+        run: python main.py
+        
 
-          echo "🔍 Memulai pemindaian folder..."
-          
-          # Looping semua folder di root directory
-          for dir in */ ; do
-            # Lewati folder sistem/hidden seperti .github/
-            if [[ "$dir" == .* ]]; then
-              continue
-            fi
-
-            echo "----------------------------------------"
-            echo "📁 Memeriksa folder: $dir"
-
-            # Cek apakah ada file main.py di dalam folder tersebut
-            if [ -f "${dir}main.py" ]; then
-              
-              # Install requirements.txt khusus folder jika ada
-              if [ -f "${dir}requirements.txt" ]; then
-                echo "📦 Menginstall requirements untuk $dir..."
-                pip install -r "${dir}requirements.txt"
-              fi
-
-              echo "▶️ Menjalankan ${dir}main.py..."
-              
-              # Menjalankan bot dengan batas waktu (misal 10 detik untuk tes). 
-              # Jika bot terus berjalan (tidak crash) dalam 10 detik, dianggap berhasil.
-              if timeout 10s python "${dir}main.py"; then
-                echo "$dir (Selesai normal)" >> sukses.txt
-                echo "✅ $dir BERHASIL dijalankan."
-              else
-                EXIT_CODE=$?
-                # Kode 124 artinya script berhasil tetap hidup sampai batas timeout (Normal untuk bot Discord)
-                if [ $EXIT_CODE -eq 124 ]; then
-                  echo "$dir (Berjalan aktif/Timeout normal)" >> sukses.txt
-                  echo "✅ $dir BERHASIL (Bot aktif)."
-                else
-                  echo "$dir (Error/Crash, Kode: $EXIT_CODE)" >> gagal.txt
-                  echo "❌ $dir GAGAL dijalankan!"
-                fi
-              fi
-            else
-              echo "$dir (Tidak ada main.py)" >> dilewati.txt
-              echo "⚠️ $dir dilewati karena tidak ditemukan main.py."
-            fi
-          done
-
-      - name: Tampilkan Laporan Hasil
-        if: always() # Tetap tampil meski ada error
-        run: |
-          echo "========================================"
-          echo "📊 LAPORAN AKHIR EKSEKUSI FOLDER"
-          echo "========================================"
-          
-          echo ""
-          echo "✅ FOLDER BERHASIL:"
-          if [ -s sukses.txt ]; then cat sukses.txt; else echo "- Tidak ada"; fi
-          
-          echo ""
-          echo "❌ FOLDER GAGAL:"
-          if [ -s gagal.txt ]; then cat gagal.txt; else echo "- Tidak ada"; fi
-          
-          echo ""
-          echo "⚠️ FOLDER DILEWATI:"
-          if [ -s dilewati.txt ]; then cat dilewati.txt; else echo "- Tidak ada"; fi
+Menjadikannya mendeteksi semua folder ku yang berhasil di run dan enggak
