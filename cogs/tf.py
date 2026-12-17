@@ -33,10 +33,9 @@ class tf(commands.Cog):
         tanggal_sekarang = dapatkan_waktu_wib().strftime("%Y-%m-%d")
         quest_data = user_stats[sender_id].get("quest", {})
         if quest_data.get("date") == tanggal_sekarang and not quest_data.get("completed") and quest_data.get("type") == "transfer":
-            user_stats[sender_id]["quest"]["progress"] += 1
-            save_data(user_stats)
+            user_stats[sender_id]["quest"]["progress"] = user_stats[sender_id]["quest"].get("progress", 0) + 1
+        save_data(user_stats)
         await ctx.send(f"💸 **WUSHHH!** {ctx.author.mention} berbaik hati mentransfer **{jumlah} Gold** ke {member.mention}! Sisa Gold kamu sekarang: **{user_stats[sender_id]['gold']}G**. Makasih orang baik~ ✨")
 
 async def setup(bot):
     await bot.add_cog(tf(bot))
-    

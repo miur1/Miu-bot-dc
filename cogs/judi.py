@@ -16,6 +16,7 @@ class TombolJudi(discord.ui.View):
         self.multiplier = 2
         self.ronde = 1
         self.is_active = True
+        self.sedang_putar = False  # kunci supaya tombol tidak bisa diklik dobel
         self.message = None
 
     async def interaction_check(self, interaction: discord.Interaction) -> bool:
@@ -30,6 +31,9 @@ class TombolJudi(discord.ui.View):
     async def proses_tebakan(self, interaction: discord.Interaction, tebakan_user: str):
         if not self.is_active:
             return await interaction.response.send_message("⏰ Meja sudah tidak aktif!", ephemeral=True)
+        if self.sedang_putar:
+            return await interaction.response.defer()
+        self.sedang_putar = True
             
         for child in self.children:
             child.disabled = True
@@ -39,18 +43,20 @@ class TombolJudi(discord.ui.View):
         )
         await asyncio.sleep(2)
 
+        # Peluang menang berlaku untuk tebakan apa pun (head maupun tail)
         peluang_menang = max(10, 50 - ((self.multiplier / 2) * 10))
-        hasil_koin = random.choices(["head", "tail"], weights=[peluang_menang, 100 - peluang_menang], k=1)[0]
+        sisi_lain = "tail" if tebakan_user == "head" else "head"
+        hasil_koin = random.choices([tebakan_user, sisi_lain], weights=[peluang_menang, 100 - peluang_menang], k=1)[0]
         
         if tebakan_user == hasil_koin:
             pot_uang = self.taruhan * self.multiplier
             if self.multiplier >= 10:
                 # JACKPOT MAX
+                self.is_active = False
                 user_stats = load_data()
                 user_id = str(self.ctx.author.id)
                 user_stats[user_id]["gold"] += pot_uang
                 save_data(user_stats)
-                self.is_active = False
                 await interaction.edit_original_response(
                     content=f"🔥 **JACKPOT MAKSIMAL (x10)!!!** 🔥\n\nHasilnya: **{hasil_koin.upper()}**!\nUang sebesar **{pot_uang}G** otomatis dimasukkan ke dompetmu! 🤑",
                     view=self
@@ -67,6 +73,7 @@ class TombolJudi(discord.ui.View):
                 self.children[2].disabled = False
                 self.children[0].label = f"Head (x{self.multiplier})"
                 self.children[1].label = f"Tail (x{self.multiplier})"
+                self.sedang_putar = False
                 await interaction.edit_original_response(
                     content=f"✅ **BENAR! KOIN JATUH DI {hasil_koin.upper()}!** 🎉\n\nPot uang di meja: **{pot_uang}G**\n\nMau lanjut tebak atau Tarik Saldo aja?",
                     view=self
@@ -95,10 +102,13 @@ class TombolJudi(discord.ui.View):
     async def tombol_tarik(self, interaction, button):
         if not self.is_active:
             return await interaction.response.send_message("⏰ Meja sudah tidak aktif!", ephemeral=True)
+        if self.sedang_putar:
+            return await interaction.response.defer()
             
         if self.ronde == 1:
             return await interaction.response.send_message("Belum nebak masa mau ditarik uangnya! 🤨", ephemeral=True)
         
+        self.is_active = False
         user_stats = load_data()
         user_id = str(self.ctx.author.id)
         pot_uang = self.taruhan * (self.multiplier - 2) 
@@ -108,7 +118,6 @@ class TombolJudi(discord.ui.View):
         for child in self.children:
             child.disabled = True
         
-        self.is_active = False
         await interaction.response.edit_message(
             content=f"✅ **CARI AMAN!**\n\n{self.ctx.author.mention} membawa kabur **{pot_uang}G**! Saldo: **{user_stats[user_id]['gold']}G** 🤑",
             view=self

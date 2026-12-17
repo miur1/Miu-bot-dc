@@ -39,6 +39,7 @@ AKSI = {
     "judi": ("🎰", ["coinflip"]),
     "quest": ("📜", ["quest"]),
     "leaderboard": ("🏆", ["leaderboard", "topgold", "toplevel", "toptoken", "topstreak"]),
+    "battle": ("⚔️", ["battle", "shop", "buy", "prajurit", "team", "equip", "unequip"]),
 }
 
 # nama lain yang boleh diketik: Miu disable inv, Miu disable lb, dst
@@ -48,6 +49,7 @@ ALIAS_AKSI = {
     "sewa": "pekerja", "worker": "pekerja", "wr": "pekerja", "streak": "daily",
     "profile": "profil", "transfer": "tf", "kirim": "tf", "bagi": "tf",
     "bet": "judi", "coinflip": "judi", "q": "quest", "lb": "leaderboard", "top": "leaderboard",
+    "pvp": "battle", "shop": "battle", "toko": "battle", "buy": "battle", "prajurit": "battle", "team": "battle", "tim": "battle", "equip": "battle", "unequip": "battle",
 }
 
 # command yang TIDAK pernah ikut dimatikan (supaya admin tidak terkunci)
@@ -409,4 +411,3 @@ class Admin(commands.Cog):
 
 async def setup(bot):
     await bot.add_cog(Admin(bot))
-        

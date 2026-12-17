@@ -55,6 +55,16 @@ def embed_help():
         inline=False
     )
     e.add_field(
+        name="⚔️ Prajurit & Battle",
+        value=(
+            "`Miu shop` / `Miu buy <slot>` = beli prajurit harian\n"
+            "`Miu prajurit` / `Miu team` = lihat koleksi & tim aktif\n"
+            "`Miu equip <id>` / `Miu unequip <id>` = atur anggota tim (maks 3)\n"
+            "`Miu battle [@user]` = lawan NPC (streak) atau tantang teman PvP"
+        ),
+        inline=False
+    )
+    e.add_field(
         name="🏆 Leaderboard",
         value=(
             "`Miu lb` = pilih kategori\n"
@@ -119,6 +129,7 @@ class HelpCog(commands.Cog):
             "`profil`, `daily`, `streak`, `tf`\n"
             "`gacha`, `tas`, `cek`, `jual`, `harga`, `tukar`, `pakai`\n"
             "`pekerja`, `sewa`, `judi`, `quest`\n"
+            "`shop`, `buy`, `prajurit`, `team`, `equip`, `unequip`, `battle`\n"
             "`leaderboard`, `topgold`, `toplevel`, `toptoken`, `topstreak`, `ping`\n"
             "`prefix`, `hapus`, `disable`, `enable`\n\n"
             "Ketik `Miu help` buat contoh pemakaian."

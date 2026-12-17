@@ -30,6 +30,7 @@ class Tukar(commands.Cog):
             "oranye": "Divine", "divine": "Divine",
             "coklat": "Celestial", "celestial": "Celestial",
             "cosmic": "Cosmic", "transcendent": "Transcendent",
+            "hitam": "Secret", "secret": "Secret",
         }
 
         # "Miu tukar all" = tukar SEMUA item yang bisa ditukar jadi Token (buff & peti tidak ikut)
