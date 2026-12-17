@@ -31,6 +31,13 @@ XP_PER_COMMAND = {
     "tas": 1,
     "profil": 1,
     "leaderboard": 1,
+    "battle": 6,
+    "buy": 3,
+    "shop": 1,
+    "prajurit": 1,
+    "team": 1,
+    "equip": 1,
+    "unequip": 1,
 }
 XP_DEFAULT = 2
 
