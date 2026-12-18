@@ -103,7 +103,7 @@ def status(tim):
     baris = []
     for u in tim:
         isi = -(-u["hp"] * 8 // u["max_hp"])  # bar 8 kotak (dibulatkan ke atas)
-        baris.append(f"{u["emoji"]} {u["nama"]} Lv.{u['level']}\n`{'█' * isi}{'░' * (8 - isi)}` {u['hp']}/{u['max_hp']}")
+        baris.append(f"{u['emoji']} {u['nama']} Lv.{u['level']}\n`{'█' * isi}{'░' * (8 - isi)}` {u['hp']}/{u['max_hp']}")
     return "\n".join(baris)
 
 
