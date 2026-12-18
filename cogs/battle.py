@@ -250,7 +250,14 @@ class Battle(commands.Cog):
     async def battle_error(self, ctx, error):
         if isinstance(error, commands.MemberNotFound):
             await ctx.send("Member tidak ditemukan, coba mention orangnya.")
+        elif isinstance(error, commands.CheckFailure):
+            return  # fitur dimatikan, dll. sudah ditangani cog Admin
         else:
+            asli = getattr(error, "original", error)
+            try:
+                await ctx.send(f"⚠️ Battle error: `{type(asli).__name__}: {str(asli)[:300]}`")
+            except Exception:
+                pass
             raise error
 
 
